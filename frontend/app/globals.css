@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+:root {
+  --board-bg: #cde6d0;
+  --board-grid: #b8d8bc;
+  --card-bg: #faf8f2;
+  --ink: #1a1a1a;
+  --monopoly-red: #e31e24;
+  --monopoly-gold: #f7c600;
+  --prop-blue: #0072bb;
+  --prop-green: #1fa64a;
+  --prop-orange: #f58220;
+  --prop-purple: #8b2f8a;
+}
+
+body {
+  background-color: var(--board-bg);
+  background-image:
+    linear-gradient(to right, var(--board-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+}
