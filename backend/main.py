@@ -98,8 +98,9 @@ def invoke_with_fallback(question: str) -> tuple[dict, str]:
 
 
 @app.get("/")
-  def healthcheck() -> dict[str, str]:
+def healthcheck() -> dict[str, str]:
     return {"status": "ok", "service": "Monopoly Deal Rules Referee"}
+
 
 @app.post("/ask", response_model=AskResponse)
 def ask_rule(payload: AskRequest) -> AskResponse:
