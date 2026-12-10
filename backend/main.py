@@ -9,11 +9,12 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from pydantic import BaseModel
 
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
 app = FastAPI(title="Monopoly Deal Rules Referee")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[FRONTEND_URL, "http://localhost:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -95,6 +96,10 @@ def invoke_with_fallback(question: str) -> tuple[dict, str]:
         detail=f"Todos os modelos atingiram o limite gratuito: {last_error}",
     )
 
+
+@app.get("/")
+  def healthcheck() -> dict[str, str]:
+    return {"status": "ok", "service": "Monopoly Deal Rules Referee"}
 
 @app.post("/ask", response_model=AskResponse)
 def ask_rule(payload: AskRequest) -> AskResponse:
