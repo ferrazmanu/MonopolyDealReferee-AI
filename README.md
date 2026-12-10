@@ -94,7 +94,3 @@ yarn dev
 ```
 
 Acesse `http://localhost:3000` no navegador para usar o chat.
-
-```
-
-```
